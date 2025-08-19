@@ -1,0 +1,489 @@
+@font-face {
+    font-family: "GT Walsheim Pro";
+    src: url(../fonts/GT\ Walsheim\ Pro/);
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*все элементы увеличиваются или уменьшаются согласно размеру браузера*/
+    font-family: "Poppins", sans-serif;
+    /* color:rgb(126,245,228); */
+    user-select: none;
+    background: #201F1F;
+}
+
+body{
+    display: flex; /*выравнивание по центру*/
+    flex-direction: column;
+    justify-content: center;/*выравнивание по центру*/
+    align-items: center; /*выравнивание по центру*/
+    min-height: 100vh; 
+    /* background: url(../image/01.jpg) no-repeat; */
+    background-size: cover;
+    background-position: center;
+} 
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0px 100px;
+    /* background:#201F1F; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+.logo{
+    
+    user-select: none; /*не выделяет текст*/
+    text-decoration: none;
+    color: #fff;
+    font-size: 40px;
+    text-transform: uppercase;
+    font-weight: 100;
+    letter-spacing: 1.5px;
+    text-align: center;
+    line-height: 110px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navigation a{
+    position: relative;
+    font-size: 17.6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+}
+
+.navigation a::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .3s ease-in-out;
+}
+
+.navigation a:hover::after{
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.navigation .btnlogin_popup{
+    width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #fff;
+    outline: none; /*убирает обводку при нажатии например input button*/
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 40px;
+    transition: 0.5s;
+}
+.navigation .btnlogin_popup:hover{
+    background: #fff;
+    color: #201F1F;
+}
+.wrapper {
+    position: fixed;       /* фиксируем относительно окна браузера */
+    top: 50%;              /* центрируем */
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* по центру + скрыт */
+    width: 400px;
+    height: auto;
+    background: #201F1F;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: transform .5s ease, height .2s ease;
+    z-index: 1000;         /* поверх всего */
+
+}
+
+.wrapper.active-popup{
+    height: 520px;  
+    transform: scale(1);
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 999;
+}
+
+.wrapper.active{
+    height: 520px;
+}
+.wrapper .form-box{
+    width: 100%;
+    padding: 40px;
+}
+
+/* Login form - по умолчанию видна */
+/* .wrapper .form-box.login {
+    transition: transform .18s ease;
+    transform: translateX(0);
+}
+
+/* Register form - по умолчанию спрятана вправо */
+/* .wrapper .form-box.register {
+    position: absolute;
+    transition: transform .18s ease;
+    transform: translateX(400px);
+}
+
+/* Когда активен класс .active — показываем регистрацию */
+/* .wrapper.active .form-box.login {
+    transform: translateX(-400px);
+}
+.wrapper.active .form-box.register {
+    transform: translateX(0);
+} */ 
+
+
+.wrapper .icon-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: #201F1F;
+    font-size: 32px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.form-box h2{
+    font-size: 32px;
+    color: #fff;
+    text-align: center;
+    user-select: none;
+
+}
+.input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid #fff;
+    margin: 30px 0;
+}
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    pointer-events: none;
+    transition: .3s;
+}
+.input-box input:focus~label,
+.input-box input:valid~label{
+    top: -5px;
+}
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    padding: 0 35px 0 5px; /*чтобы не выходили за рамки инпута*/
+}
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;   /* сделаем чуть крупнее */
+    color: #fff;
+    line-height: normal; /* убираем жёсткий line-height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.remember-forgot{
+    font-size: 14,4px;
+    color: #fff;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    user-select: none;
+
+}
+.remember-forgot label input{
+    accent-color: #fff; /*цвет галочки*/
+    margin-right: 3px;
+}
+/* .remember-forgot a{
+    color: #fff;
+    text-decoration: none;
+}
+.remember-forgot a:hover{
+    text-decoration: underline; нижнее подчеркивание для Forgot password */
+/* } */
+.btn{
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer; /*курсор при наведении*/
+    font-size: 16px;
+    color:  #201F1F;
+    font-weight: 500;
+}
+/* .login-register{
+    font-size: 14.4px;
+    color: #fff;
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+}
+.login-register p a{
+    color: #fff;
+    text-align: center;
+    font-weight: 550;
+    text-decoration: none;
+}
+.login-register p a:hover{
+    text-decoration: underline;
+} */
+
+
+.about_me{
+    margin-top: 117px;
+    color: #fff;
+    user-select: none;
+    width: 100%;
+    height: 100%;
+    padding: 0 100px;
+}
+
+.title_about{
+    font-size: 16px;
+    color: #fff;
+    user-select: none;
+    font-family: "Inter", sans-serif;
+}
+.name_about{
+    font-size: 96px;
+    color: #fff;
+    user-select: none;
+    font-weight: medium;
+    font-family: 'GT Walsheim Pro', sans-serif;
+    background: linear-gradient(90deg, #9845E8, #33D2FF, #DD5789);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 18px 0 24px 0;
+}
+.text_aboutme{
+    font-size: 18px;
+    color: #fff;
+    user-select: none;
+    font-family: "Inter", sans-serif;
+
+}
+.say_about{
+    font-size: 24px;
+    color: #fff;
+    user-select: none;
+    font-family: "Inter", sans-serif;
+    padding: 40px 0 0 0;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+}
+.projects{
+    margin-top: 117px;
+    margin-bottom: 50px;
+    color: #fff;
+    user-select: none;
+    width: 100%;
+    height: 100%;
+    padding: 0 100px;
+    display: flex;
+    flex-direction: column;
+}
+.projects_container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+img{
+    pointer-events: none;
+}
+
+.title_projects{
+    font-size: 20px;
+    color: #fff;
+    font-weight: 200;
+    letter-spacing: 4px;
+    user-select: none;
+    font-family: "Inter";
+    margin: 117px 0 51px 150px;
+}
+
+
+.portfolio{
+    margin-top: 117px;
+    margin-bottom: 50px;
+    color: #fff;
+    user-select: none;
+    width: 100%;
+    height: 100%;
+    padding: 0 100px;
+    display: flex;
+    justify-content: center;
+}
+
+.portfolio_container{
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    justify-content: center;
+    gap: 40px;
+    margin: 117px 0 0  0;
+
+
+}
+.portfolio_title{
+    font-size: 20px;
+    color: #fff;
+    font-weight: 200;
+    letter-spacing: 4px;
+    user-select: none;
+    font-family: "Inter";
+    margin: 120px 97px 0  0;
+}
+
+ h2 {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 100;
+    }
+
+    .experience {
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .job-title {
+      font-size: 24px;
+      font-weight: 100;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-family: "Inter";
+    }
+
+    .company {
+      color: #6CACE4;
+      font-size: 14px;
+      font-weight: 100;
+      margin-bottom: 12px;
+      font-family: "Inter";
+
+    }
+
+    .date {
+      float: right;
+      color: #C4C4C4;
+      font-size: 16px;
+      font-weight: 100;
+      font-family: "Inter";
+
+    }
+
+    .details {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-family: "Inter";
+
+    }
+
+    ul {
+      margin: 0px 0 0 20px;
+      padding: 0;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      font-family: "Inter";
+    }
+.line{
+    width: 1000px;
+    height: 1px;
+    background-color: #fff;
+    margin: 103px 0 50px 0;
+}
+
+
+.education{
+    margin-top: 117px;
+    margin-bottom: 50px;
+    color: #fff;
+    user-select: none;
+    width: 1000px;
+    height: 100%;
+    /* padding: 0 100px; */
+    display: flex;
+    justify-content: left;
+}
+
+.education_container{
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    justify-content: center;
+    gap: 40px;
+    margin: 117px 0 0  0;
+
+
+}
+.education_title{
+    font-size: 20px;
+    color: #fff;
+    font-weight: 200;
+    letter-spacing: 4px;
+    user-select: none;
+    font-family: "Inter";
+    margin: 120px 97px 0  0;
+}
+.experience {
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+  
